@@ -1,5 +1,6 @@
 ---
 title: Token Airdrop Cancel Transaction
+hip: [904]
 parent: Token Service
 nav_order: 1
 ---

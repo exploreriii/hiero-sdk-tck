@@ -1,5 +1,6 @@
 ---
 title: Token Airdrop Claim Transaction
+hip: [904]
 parent: Token Service
 nav_order: 2
 ---

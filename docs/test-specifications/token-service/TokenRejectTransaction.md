@@ -1,5 +1,6 @@
 ---
 title: Token Reject Transaction
+hip: [904]
 parent: Token Service
 nav_order: 14
 ---

@@ -319,6 +319,8 @@ The tests contained in this specification will assume that a valid account was a
 
 ### **Max Automatic Token Associations:**
 
+HIP: [904]
+
 - The new desired max automatic token associations for the account. The maximum number of tokens with which an account can be implicitly associated. Defaults to 0 and up to a maximum value of 5000.
 
 | Test no | Name                                                                                                    | Input                                                                                                                                                                                     | Expected response                                                                                                              | Implemented (Y/N) |

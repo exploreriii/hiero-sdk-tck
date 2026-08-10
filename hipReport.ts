@@ -3,18 +3,30 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 
+interface SectionEntry {
+  section: string;
+  hips: number[];
+}
+
 interface SpecEntry {
   specPath: string;
   title: string;
+  // HIPs that the specification as a whole exists because of.
   hips: number[];
+  // HIPs that introduced an individual property, keyed by its section heading.
+  sections: SectionEntry[];
+}
+
+interface CoverageEntry {
+  specPath: string;
+  title: string;
+  // null when the whole specification is attributed to the HIP.
+  section: string | null;
 }
 
 interface HipEntry {
   hip: number;
-  specs: Array<{
-    specPath: string;
-    title: string;
-  }>;
+  coverage: CoverageEntry[];
 }
 
 interface HipReportOutput {
@@ -51,6 +63,28 @@ const NEAR_MISS_HIP = /^(?:hip[-\s]?)?(\d+)$/i;
 // The template placeholder, in any casing or length of X. Only for a better
 // message — it is not an integer, so it is rejected regardless.
 const PLACEHOLDER_HIP = /^hip[-\s]?x+$/i;
+
+// A property section heading, e.g. `### **Max Automatic Associations**`.
+const SECTION_HEADING = /^#{3,4}\s+(.+?)\s*$/;
+
+// A section-level marker, placed on its own line inside a property section:
+//
+//     ### **Max Automatic Associations**
+//
+//     HIP: [904]
+//
+// Kept visible rather than hidden in an HTML comment so that spec authors and
+// reviewers see it, and matched strictly for the same reason the frontmatter is:
+// one form means no consumer has to normalise.
+const SECTION_MARKER = /^HIP:\s*\[(\d+(?:\s*,\s*\d+)*)\]\s*$/;
+
+// Anything that looks like an attempt at a marker, so a near-miss is an error
+// rather than being silently treated as prose.
+const SECTION_MARKER_ATTEMPT = /^HIPs?\s*[::]/i;
+
+function sectionName(heading: string): string {
+  return heading.replace(/\*\*/g, "").replace(/:\s*$/, "").trim();
+}
 
 function relativeToRoot(fullPath: string): string {
   return path.relative(root, fullPath).replace(/\\/g, "/");
@@ -184,6 +218,80 @@ export function parseHips(
   return hips.sort((a, b) => a - b);
 }
 
+/**
+ * Collect section-level HIP markers from a specification body.
+ *
+ * A marker attributes one property to the HIP that introduced it, which is finer
+ * than the frontmatter's whole-specification claim. HIP-904, for example, created
+ * the airdrop transactions outright but only added one field to
+ * ContractCreateTransaction — tagging that whole spec would attribute all of its
+ * tests to the HIP.
+ */
+export function parseSectionMarkers(
+  body: string,
+  specPath: string,
+  problems: Problem[],
+): SectionEntry[] {
+  const sections: SectionEntry[] = [];
+  let heading: string | null = null;
+  let inFence = false;
+
+  for (const line of body.split("\n")) {
+    if (/^\s*```/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) {
+      continue;
+    }
+
+    const headingMatch = SECTION_HEADING.exec(line);
+    if (headingMatch) {
+      heading = sectionName(headingMatch[1]);
+      continue;
+    }
+
+    const marker = SECTION_MARKER.exec(line.trim());
+    if (!marker) {
+      if (SECTION_MARKER_ATTEMPT.test(line.trim())) {
+        problems.push({
+          specPath,
+          level: "error",
+          message: `\`${line.trim()}\` is not a valid section marker. Expected \`HIP: [904]\`.`,
+        });
+      }
+      continue;
+    }
+
+    if (heading === null) {
+      problems.push({
+        specPath,
+        level: "error",
+        message: `\`${line.trim()}\` appears before any property section. Move it under the section heading it applies to.`,
+      });
+      continue;
+    }
+
+    const hips = marker[1].split(",").map((part) => Number(part.trim()));
+    const existing = sections.find((entry) => entry.section === heading);
+    if (existing) {
+      problems.push({
+        specPath,
+        level: "error",
+        message: `section "${heading}" has more than one HIP marker. Combine them, e.g. \`HIP: [904, 1261]\`.`,
+      });
+      continue;
+    }
+
+    sections.push({
+      section: heading,
+      hips: [...new Set(hips)].sort((a, b) => a - b),
+    });
+  }
+
+  return sections;
+}
+
 function buildReport(problems: Problem[]): HipReportOutput {
   const specs: SpecEntry[] = [];
 
@@ -199,24 +307,39 @@ function buildReport(problems: Problem[]): HipReportOutput {
       specPath,
       title,
       hips: parseHips(parsed.data.hip, specPath, problems),
+      sections: parseSectionMarkers(parsed.content, specPath, problems),
     });
   }
 
-  const hipMap = new Map<number, HipEntry["specs"]>();
+  const hipMap = new Map<number, CoverageEntry[]>();
+  const attribute = (hip: number, entry: CoverageEntry): void => {
+    if (!hipMap.has(hip)) {
+      hipMap.set(hip, []);
+    }
+    hipMap.get(hip)!.push(entry);
+  };
+
   for (const spec of specs) {
     for (const hip of spec.hips) {
-      if (!hipMap.has(hip)) {
-        hipMap.set(hip, []);
-      }
-      hipMap.get(hip)!.push({
+      attribute(hip, {
         specPath: spec.specPath,
         title: spec.title,
+        section: null,
       });
+    }
+    for (const section of spec.sections) {
+      for (const hip of section.hips) {
+        attribute(hip, {
+          specPath: spec.specPath,
+          title: spec.title,
+          section: section.section,
+        });
+      }
     }
   }
 
   const hips: HipEntry[] = Array.from(hipMap.entries()).map(
-    ([hip, entries]) => ({ hip, specs: entries }),
+    ([hip, coverage]) => ({ hip, coverage }),
   );
   hips.sort((a, b) => a.hip - b.hip);
 
@@ -245,11 +368,16 @@ function main(): void {
 
   fs.writeFileSync(outputFile, JSON.stringify(report, null, 2), "utf8");
 
-  const tagged = report.specs.filter((spec) => spec.hips.length > 0).length;
+  const wholeSpec = report.specs.filter((spec) => spec.hips.length > 0).length;
+  const markedSections = report.specs.reduce(
+    (sum, spec) => sum + spec.sections.length,
+    0,
+  );
   console.log(`Wrote HIP linkage report to ${relativeToRoot(outputFile)}`);
-  console.log(`Specs scanned:    ${report.specs.length}`);
-  console.log(`Specs with hip:   ${tagged}`);
-  console.log(`HIPs referenced:  ${report.hips.length}`);
+  console.log(`Specs scanned:        ${report.specs.length}`);
+  console.log(`Specs attributed:     ${wholeSpec}`);
+  console.log(`Sections attributed:  ${markedSections}`);
+  console.log(`HIPs referenced:      ${report.hips.length}`);
 }
 
 // Guarded so the pure helpers above can be imported without running the report.

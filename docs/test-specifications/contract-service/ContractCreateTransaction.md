@@ -1,6 +1,5 @@
 ---
 title: Contract Create Transaction
-hip: [904]
 parent: Smart Contract Service
 nav_order: 1
 ---
@@ -270,6 +269,9 @@ A successful contract creation transaction (i.e., the transaction reached consen
 ---
 
 ### **Max Automatic Associations**
+
+HIP: [904]
+
 - The maximum number of tokens that can be auto-associated with this smart contract.
 
 | Test no | Name                                                                                                 | Input                                                                                                                      | Expected Response                                                                     | Implemented |

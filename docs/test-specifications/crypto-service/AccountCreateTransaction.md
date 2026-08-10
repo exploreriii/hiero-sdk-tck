@@ -260,6 +260,8 @@ https://docs.hedera.com/hedera/sdks-and-apis/rest-api
 
 ### **Max Automatic Token Associations:**
 
+HIP: [904]
+
 - The maximum number of tokens with which an account can be implicitly associated. Defaults to 0 and up to a maximum value of 1000.
 
 | Test no | Name                                                                           | Input                                                                                                  | Expected response                                                                               | Implemented (Y/N) |

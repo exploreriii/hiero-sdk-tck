@@ -1,6 +1,5 @@
 ---
 title: Contract Update Transaction
-hip: [904]
 parent: Smart Contract Service
 nav_order: 2
 ---
@@ -146,6 +145,8 @@ The tests contained in this specification will assume that a valid contract was 
 | 5       | Updates a contract with invalid auto renew account format                     | contractId=<CREATED_CONTRACT_ID>, autoRenewAccountId="invalid", commonTransactionParams.signers=[<ADMIN_KEY_OF_CREATED_CONTRACT>]            | The contract update fails with an SDK internal error.                         | Y                 |
 
 ### **Max Automatic Associations**
+
+HIP: [904]
 
 - The maximum number of tokens that can be auto-associated with this contract.
 
