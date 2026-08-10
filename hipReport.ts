@@ -11,6 +11,11 @@ interface SectionEntry {
 interface SpecEntry {
   specPath: string;
   title: string;
+  // Whether anyone has decided which HIPs apply. A present `hip:` key means the
+  // question was answered — `hip: []` answers "none apply". An absent key means
+  // nobody has looked yet. Without this, a partly-backfilled repository is
+  // indistinguishable from one where no HIP applies anywhere.
+  adjudicated: boolean;
   // HIPs that the specification as a whole exists because of.
   hips: number[];
   // HIPs that introduced an individual property, keyed by its section heading.
@@ -88,6 +93,24 @@ function sectionName(heading: string): string {
 
 function relativeToRoot(fullPath: string): string {
   return path.relative(root, fullPath).replace(/\\/g, "/");
+}
+
+/**
+ * Whether a markdown file is a request specification, as opposed to a service
+ * index, a shared-parameter document, or process documentation.
+ *
+ * Every request specification lives directly in a `*-service` directory. The
+ * distinction keeps the adjudication counts honest: process docs cannot be
+ * "not yet adjudicated", so counting them overstates the outstanding work.
+ * Non-specifications are still validated — a stray marker anywhere is an error —
+ * they are simply not attributable.
+ */
+function isRequestSpec(specPath: string): boolean {
+  const segments = specPath.split("/");
+  const parent = segments[segments.length - 2] ?? "";
+  return (
+    parent.endsWith("-service") && segments[segments.length - 1] !== "index.md"
+  );
 }
 
 function isMarkdownFile(fileName: string): boolean {
@@ -303,11 +326,19 @@ function buildReport(problems: Problem[]): HipReportOutput {
         ? parsed.data.title
         : path.basename(fullPath);
 
+    const sections = parseSectionMarkers(parsed.content, specPath, problems);
+    if (!isRequestSpec(specPath)) {
+      // Validated above, but not a request specification, so nothing to attribute.
+      continue;
+    }
     specs.push({
       specPath,
       title,
+      adjudicated:
+        Object.prototype.hasOwnProperty.call(parsed.data, "hip") ||
+        sections.length > 0,
       hips: parseHips(parsed.data.hip, specPath, problems),
-      sections: parseSectionMarkers(parsed.content, specPath, problems),
+      sections,
     });
   }
 
@@ -373,11 +404,13 @@ function main(): void {
     (sum, spec) => sum + spec.sections.length,
     0,
   );
+  const pending = report.specs.filter((spec) => !spec.adjudicated).length;
   console.log(`Wrote HIP linkage report to ${relativeToRoot(outputFile)}`);
   console.log(`Specs scanned:        ${report.specs.length}`);
   console.log(`Specs attributed:     ${wholeSpec}`);
   console.log(`Sections attributed:  ${markedSections}`);
   console.log(`HIPs referenced:      ${report.hips.length}`);
+  console.log(`Not yet adjudicated:  ${pending}`);
 }
 
 // Guarded so the pure helpers above can be imported without running the report.
