@@ -1,5 +1,6 @@
 ---
 title: Node Delete Transaction
+hip: [869]
 parent: Node Service
 nav_order: 3
 ---

@@ -1,0 +1,336 @@
+{
+  "generatedBy": "hip-attribution skill",
+  "hipRepoCommit": "see PR description",
+  "generatedAt": "2026-08-11",
+  "note": "Transient review artefact. Edit a claim here, re-run npm run apply-hip-proposals, and delete this file before merge.",
+  "proposals": [
+    {
+      "hip": 17,
+      "confidence": "medium",
+      "creates": [
+        {
+          "spec": "docs/test-specifications/token-service/TokenNftInfoQuery.md",
+          "quote": "In this HIP we would like to describe a set of changes that would enable non-fungible types of tokens to be issued natively on Hedera Hashgraph"
+        }
+      ],
+      "modifies": [
+        {
+          "spec": "docs/test-specifications/token-service/TokenCreateTransaction.md",
+          "section": "Token Type",
+          "quote": "In this HIP we would like to describe a set of changes that would enable non-fungible types of tokens to be issued natively on Hedera Hashgraph"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenCreateTransaction.md",
+          "section": "Supply Type",
+          "quote": "In this HIP we would like to describe a set of changes that would enable non-fungible types of tokens to be issued natively on Hedera Hashgraph"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenCreateTransaction.md",
+          "section": "Max Supply",
+          "quote": "In this HIP we would like to describe a set of changes that would enable non-fungible types of tokens to be issued natively on Hedera Hashgraph"
+        }
+      ],
+      "notes": "medium: HIP-17 is broad. It also changes TokenMint/Burn/Wipe and CryptoTransfer for NFT serial numbers, but the quote available is general rather than naming each; those need a closer read before claiming. TokenGetAccountNftInfo and TokenGetNftInfos queries have no TCK spec."
+    },
+    {
+      "hip": 18,
+      "confidence": "high",
+      "creates": [
+        {
+          "spec": "docs/test-specifications/token-service/TokenFeeScheduleUpdateTransaction.md",
+          "quote": "Adds message `TokenFeeScheduleUpdateTransactionBody` representing a request made to the network to update custom fees for a token"
+        }
+      ],
+      "modifies": [
+        {
+          "spec": "docs/test-specifications/token-service/TokenCreateTransaction.md",
+          "section": "Custom Fees",
+          "quote": "A custom fee may be either fixed or fractional and must specify a fee collector account to receive the assessed fees"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenCreateTransaction.md",
+          "section": "Fee Schedule Key",
+          "quote": "A custom fee may be either fixed or fractional and must specify a fee collector account to receive the assessed fees"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenUpdateTransaction.md",
+          "section": "Fee Schedule Key",
+          "quote": "A custom fee may be either fixed or fractional and must specify a fee collector account to receive the assessed fees"
+        }
+      ],
+      "notes": "TokenCreate/Update predate this HIP; only the custom-fee and fee-schedule-key properties come from it."
+    },
+    {
+      "hip": 24,
+      "confidence": "medium",
+      "creates": [
+        {
+          "spec": "docs/test-specifications/token-service/TokenPauseTransaction.md",
+          "quote": "Therefore, we propose to establish a standard format for pause feature in HTS"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenUnpauseTransaction.md",
+          "quote": "Therefore, we propose to establish a standard format for pause feature in HTS"
+        }
+      ],
+      "modifies": [
+        {
+          "spec": "docs/test-specifications/token-service/TokenCreateTransaction.md",
+          "section": "Pause Key",
+          "quote": "Therefore, we propose to establish a standard format for pause feature in HTS"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenUpdateTransaction.md",
+          "section": "Pause Key",
+          "quote": "Therefore, we propose to establish a standard format for pause feature in HTS"
+        }
+      ],
+      "notes": "medium: the available quote states the intent but does not name the pause transactions or pauseKey explicitly. Mapping is well known but the citation is weaker than for other HIPs."
+    },
+    {
+      "hip": 336,
+      "confidence": "high",
+      "creates": [
+        {
+          "spec": "docs/test-specifications/crypto-service/AccountAllowanceApproveTransaction.md",
+          "quote": "Describes the addition of Services APIs to approve and exercise allowances to a third party account"
+        },
+        {
+          "spec": "docs/test-specifications/crypto-service/AccountAllowanceDeleteTransaction.md",
+          "quote": "A new Hedera API will be added under the Crypto Service called `CryptoDeleteAllowance`"
+        }
+      ],
+      "modifies": [
+        {
+          "spec": "docs/test-specifications/crypto-service/TransferTransaction.md",
+          "section": "AddApprovedHbarTransfer",
+          "quote": "a new boolean flag `is_approval` is added to the `AccountAmount` and `NftTransfer` messages"
+        },
+        {
+          "spec": "docs/test-specifications/crypto-service/TransferTransaction.md",
+          "section": "AddApprovedTokenTransfer",
+          "quote": "a new boolean flag `is_approval` is added to the `AccountAmount` and `NftTransfer` messages"
+        },
+        {
+          "spec": "docs/test-specifications/crypto-service/TransferTransaction.md",
+          "section": "AddApprovedNftTransfer",
+          "quote": "a new boolean flag `is_approval` is added to the `AccountAmount` and `NftTransfer` messages"
+        },
+        {
+          "spec": "docs/test-specifications/crypto-service/TransferTransaction.md",
+          "section": "AddApprovedTokenTransferWithDecimals",
+          "quote": "a new boolean flag `is_approval` is added to the `AccountAmount` and `NftTransfer` messages"
+        }
+      ],
+      "notes": "CryptoTransfer itself predates this HIP; only the approved-transfer variants come from it. TransferTransaction.md has 279 tests, so a whole-spec tag would be severe over-attribution."
+    },
+    {
+      "hip": 410,
+      "confidence": "high",
+      "creates": [
+        {
+          "spec": "docs/test-specifications/contract-service/EthereumTransaction.md",
+          "quote": "This HIP introduces a new transaction type, and does not directly impact other transactions other than `ContractCreateTransaction`"
+        }
+      ],
+      "modifies": [],
+      "notes": "The HIP notes an effect on ContractCreate, but adds no property there, so no property claim is made."
+    },
+    {
+      "hip": 540,
+      "confidence": "high",
+      "creates": [],
+      "modifies": [
+        {
+          "spec": "docs/test-specifications/token-service/TokenUpdateTransaction.md",
+          "section": "Admin Key",
+          "quote": "Right now there is no way to remove keys (Admin, Wipe, KYC, Freeze, Pause, Supply, Fee Schedule, Metadata) from a Token"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenUpdateTransaction.md",
+          "section": "Wipe Key",
+          "quote": "Right now there is no way to remove keys (Admin, Wipe, KYC, Freeze, Pause, Supply, Fee Schedule, Metadata) from a Token"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenUpdateTransaction.md",
+          "section": "KYC Key",
+          "quote": "Right now there is no way to remove keys (Admin, Wipe, KYC, Freeze, Pause, Supply, Fee Schedule, Metadata) from a Token"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenUpdateTransaction.md",
+          "section": "Freeze Key",
+          "quote": "Right now there is no way to remove keys (Admin, Wipe, KYC, Freeze, Pause, Supply, Fee Schedule, Metadata) from a Token"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenUpdateTransaction.md",
+          "section": "Supply Key",
+          "quote": "Right now there is no way to remove keys (Admin, Wipe, KYC, Freeze, Pause, Supply, Fee Schedule, Metadata) from a Token"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenUpdateTransaction.md",
+          "section": "Pause Key",
+          "quote": "Right now there is no way to remove keys (Admin, Wipe, KYC, Freeze, Pause, Supply, Fee Schedule, Metadata) from a Token"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenUpdateTransaction.md",
+          "section": "Fee Schedule Key",
+          "quote": "Right now there is no way to remove keys (Admin, Wipe, KYC, Freeze, Pause, Supply, Fee Schedule, Metadata) from a Token"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenUpdateTransaction.md",
+          "section": "Metadata Key",
+          "quote": "Right now there is no way to remove keys (Admin, Wipe, KYC, Freeze, Pause, Supply, Fee Schedule, Metadata) from a Token"
+        }
+      ],
+      "notes": "Creates nothing. It changes key-removal semantics on eight existing TokenUpdate properties; the keys themselves predate it, so these are property claims, not a whole-spec claim."
+    },
+    {
+      "hip": 646,
+      "confidence": "high",
+      "creates": [],
+      "modifies": [
+        {
+          "spec": "docs/test-specifications/token-service/TokenCreateTransaction.md",
+          "section": "Metadata",
+          "quote": "This HIP proposes the addition of the metadata field to Fungible Tokens (FT)"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenUpdateTransaction.md",
+          "section": "Metadata",
+          "quote": "This HIP proposes the addition of the metadata field to Fungible Tokens (FT)"
+        }
+      ],
+      "notes": "Fungible-token metadata only. HIP-765 adds the same field for NFT collections and HIP-657 adds the METADATA key, so these sections carry more than one HIP."
+    },
+    {
+      "hip": 657,
+      "confidence": "high",
+      "creates": [],
+      "modifies": [
+        {
+          "spec": "docs/test-specifications/token-service/TokenCreateTransaction.md",
+          "section": "Metadata Key",
+          "quote": "This HIP proposes the creation of a new key called the METADATA key, which will allow updating NFT metadata"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenUpdateTransaction.md",
+          "section": "Metadata Key",
+          "quote": "This HIP proposes the creation of a new key called the METADATA key, which will allow updating NFT metadata"
+        }
+      ],
+      "notes": "Also defines TokenUpdateNftsTransactionBody, but there is no TokenUpdateNfts specification in the TCK \u2014 that is a coverage gap to raise, not an attribution."
+    },
+    {
+      "hip": 765,
+      "confidence": "high",
+      "creates": [],
+      "modifies": [
+        {
+          "spec": "docs/test-specifications/token-service/TokenCreateTransaction.md",
+          "section": "Metadata",
+          "quote": "The most logical field proposed to store this data is the existing `memo` field, however, a dedicated metadata field is more appropriate"
+        },
+        {
+          "spec": "docs/test-specifications/token-service/TokenUpdateTransaction.md",
+          "section": "Metadata",
+          "quote": "The most logical field proposed to store this data is the existing `memo` field, however, a dedicated metadata field is more appropriate"
+        }
+      ],
+      "notes": "NFT-collection metadata. Shares the Metadata sections with HIP-646 (fungible tokens), so those sections legitimately carry both HIPs: hip: [646, 765]."
+    },
+    {
+      "hip": 869,
+      "confidence": "high",
+      "creates": [
+        {
+          "spec": "docs/test-specifications/node-service/NodeCreateTransaction.md",
+          "quote": "In this phase HAPI endpoints are used to facilitate changes to the Address Book, however those changes are applied through existing, monthly upgrade process"
+        },
+        {
+          "spec": "docs/test-specifications/node-service/NodeUpdateTransaction.md",
+          "quote": "In this phase HAPI endpoints are used to facilitate changes to the Address Book, however those changes are applied through existing, monthly upgrade process"
+        },
+        {
+          "spec": "docs/test-specifications/node-service/NodeDeleteTransaction.md",
+          "quote": "In this phase HAPI endpoints are used to facilitate changes to the Address Book, however those changes are applied through existing, monthly upgrade process"
+        }
+      ],
+      "modifies": [],
+      "notes": "Introduced the node management transactions outright, so all three specifications exist because of it."
+    },
+    {
+      "hip": 991,
+      "confidence": "high",
+      "creates": [],
+      "modifies": [
+        {
+          "spec": "docs/test-specifications/topic-service/TopicCreateTransaction.md",
+          "section": "FeeScheduleKey",
+          "quote": "HCS topics have now a new Fee Schedule Key"
+        },
+        {
+          "spec": "docs/test-specifications/topic-service/TopicCreateTransaction.md",
+          "section": "FeeExemptKeys",
+          "quote": "Even if an account associated with a key is inactive, deleted, or non-existent, the key itself can still be added to the Fee Exempt Key List"
+        },
+        {
+          "spec": "docs/test-specifications/topic-service/TopicCreateTransaction.md",
+          "section": "CustomFees",
+          "quote": "HCS topics have now a new Fee Schedule Key"
+        },
+        {
+          "spec": "docs/test-specifications/topic-service/TopicUpdateTransaction.md",
+          "section": "FeeScheduleKey",
+          "quote": "HCS topics have now a new Fee Schedule Key"
+        },
+        {
+          "spec": "docs/test-specifications/topic-service/TopicUpdateTransaction.md",
+          "section": "FeeExemptKeys",
+          "quote": "Even if an account associated with a key is inactive, deleted, or non-existent, the key itself can still be added to the Fee Exempt Key List"
+        },
+        {
+          "spec": "docs/test-specifications/topic-service/TopicUpdateTransaction.md",
+          "section": "CustomFees",
+          "quote": "HCS topics have now a new Fee Schedule Key"
+        }
+      ],
+      "notes": "Topic-message fees. TopicCreate/Update predate this HIP; the three fee properties come from it. Consensus service itself predates the HIP process entirely."
+    },
+    {
+      "hip": 1046,
+      "confidence": "high",
+      "creates": [],
+      "modifies": [
+        {
+          "spec": "docs/test-specifications/node-service/NodeCreateTransaction.md",
+          "section": "GrpcWebProxyEndpoint",
+          "quote": "A new property `grpc_proxy_endpoint` will be added to each node in the \"nodes\" JSON response object"
+        },
+        {
+          "spec": "docs/test-specifications/node-service/NodeUpdateTransaction.md",
+          "section": "GrpcWebProxyEndpoint",
+          "quote": "A new property `grpc_proxy_endpoint` will be added to each node in the \"nodes\" JSON response object"
+        }
+      ],
+      "notes": "NodeCreate/Update come from HIP-869; only the proxy endpoint property comes from this HIP."
+    },
+    {
+      "hip": 1064,
+      "confidence": "high",
+      "creates": [],
+      "modifies": [
+        {
+          "spec": "docs/test-specifications/node-service/NodeCreateTransaction.md",
+          "section": "DeclineReward",
+          "quote": "As a node operator, I expect to be able to decline node rewards by setting the `decline_reward` field to true in the `NodeUpdate` or `NodeCreate` transaction"
+        },
+        {
+          "spec": "docs/test-specifications/node-service/NodeUpdateTransaction.md",
+          "section": "DeclineReward",
+          "quote": "As a node operator, I expect to be able to decline node rewards by setting the `decline_reward` field to true in the `NodeUpdate` or `NodeCreate` transaction"
+        }
+      ],
+      "notes": "Names both the field and both transactions explicitly."
+    }
+  ]
+}

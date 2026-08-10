@@ -133,6 +133,8 @@ https://docs.hedera.com/hedera/sdks-and-apis/rest-api
 
 ### **FeeScheduleKey:**
 
+HIP: [991]
+
 - A key that controls updates and deletions of topic fees.
 
 | Test no | Name                                                        | Input                                             | Expected response                                                                       | Implemented (Y/N) |
@@ -146,6 +148,8 @@ https://docs.hedera.com/hedera/sdks-and-apis/rest-api
 
 ### **FeeExemptKeys:**
 
+HIP: [991]
+
 - A list of keys that allow the sender to bypass fees when submitting messages.
 
 | Test no | Name                                            | Input                                                                          | Expected response                                                            | Implemented (Y/N) |
@@ -157,6 +161,8 @@ https://docs.hedera.com/hedera/sdks-and-apis/rest-api
 | 5       | Creates a topic with invalid fee exempt key     | feeExemptKeys=[<INVALID_KEY>]                                                  | The topic creation fails with an SDK internal error.                         | Y                 |
 
 ### **CustomFees:**
+
+HIP: [991]
 
 - A fee structure applied to message submissions for revenue generation.
 

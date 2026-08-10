@@ -392,6 +392,8 @@ The tests contained in this specification will assume that valid sender and rece
 
 ### **AddApprovedHbarTransfer:**
 
+HIP: [336]
+
 - Transfer hbar from an account to another account via an approved account.
 
 | Test no | Name                                                                                                                                                    | Input                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Expected response                                                                                                                                                                  | Implemented (Y/N) |
@@ -469,6 +471,8 @@ The tests contained in this specification will assume that valid sender and rece
 ```
 
 ### **AddApprovedTokenTransfer:**
+
+HIP: [336]
 
 - Transfer fungible tokens from an account to another account via an approved account.
 
@@ -562,6 +566,8 @@ The tests contained in this specification will assume that valid sender and rece
 
 ### **AddApprovedNftTransfer:**
 
+HIP: [336]
+
 - Transfer NFTs from an account to another account via an approved account.
 
 | Test no | Name                                                                                                                                         | Input                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Expected response                                                                                                                                                                                                         | Implemented (Y/N) |
@@ -645,6 +651,8 @@ The tests contained in this specification will assume that valid sender and rece
 ```
 
 ### **AddApprovedTokenTransferWithDecimals:**
+
+HIP: [336]
 
 - Transfer fungible tokens with decimals from an account to another account via an approved account.
 

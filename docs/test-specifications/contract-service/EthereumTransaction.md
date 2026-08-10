@@ -1,5 +1,6 @@
 ---
 title: Ethereum Transaction
+hip: [410]
 parent: Smart Contract Service
 nav_order: 5
 ---

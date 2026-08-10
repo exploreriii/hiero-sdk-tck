@@ -144,7 +144,7 @@ The tests contained in this specification will assume that a valid contract was 
 | 4       | Updates a contract to remove auto renew account by setting default account ID | contractId=<CREATED_CONTRACT_ID>, autoRenewAccountId="0.0.0", commonTransactionParams.signers=[<ADMIN_KEY_OF_CREATED_CONTRACT>]              | The contract update succeeds and the contract has no auto renew account.      | Y                 |
 | 5       | Updates a contract with invalid auto renew account format                     | contractId=<CREATED_CONTRACT_ID>, autoRenewAccountId="invalid", commonTransactionParams.signers=[<ADMIN_KEY_OF_CREATED_CONTRACT>]            | The contract update fails with an SDK internal error.                         | Y                 |
 
-### **Max Automatic Associations**
+### **Max Automatic Token Associations**
 
 HIP: [904]
 

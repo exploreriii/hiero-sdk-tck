@@ -1,5 +1,6 @@
 ---
 title: Account Allowance Approve Transaction
+hip: [336]
 parent: Crypto Service
 nav_order: 1
 ---

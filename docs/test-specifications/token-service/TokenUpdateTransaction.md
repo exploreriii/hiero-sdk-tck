@@ -222,6 +222,8 @@ The tests contained in this specification will assume that two valid token were 
 
 ### **Admin Key:**
 
+HIP: [540]
+
 - The desired new key which can perform administrative operations (update/delete) on the token.
 
 | Test no | Name                                                                                                                     | Input                                                                                                                                                                                           | Expected response                                                                                             | Implemented (Y/N) |
@@ -269,6 +271,8 @@ The tests contained in this specification will assume that two valid token were 
 ```
 
 ### **KYC Key:**
+
+HIP: [540]
 
 - The desired new key which can grant or revoke KYC operations on an account for the token's transactions.
 
@@ -319,6 +323,8 @@ The tests contained in this specification will assume that two valid token were 
 
 ### **Freeze Key:**
 
+HIP: [540]
+
 - The desired new key which can freeze or unfreeze an account for the token's transactions.
 
 | Test no | Name                                                                                                                      | Input                                                                                                                                                  | Expected response                                                                                              | Implemented (Y/N) |
@@ -368,6 +374,8 @@ The tests contained in this specification will assume that two valid token were 
 
 ### **Wipe Key:**
 
+HIP: [540]
+
 - The desired new key which can wipe the token's balance from an account.
 
 | Test no | Name                                                                                                                    | Input                                                                                                                                                | Expected response                                                                                            | Implemented (Y/N) |
@@ -416,6 +424,8 @@ The tests contained in this specification will assume that two valid token were 
 ```
 
 ### **Supply Key:**
+
+HIP: [540]
 
 - The desired new key which can change the supply of a token.
 
@@ -633,6 +643,8 @@ The tests contained in this specification will assume that two valid token were 
 
 ### **Fee Schedule Key:**
 
+HIP: [18, 540]
+
 - The desired new key which can change the token's custom fee schedule.
 
 | Test no | Name                                                                                                                            | Input                                                                                                                                                                | Expected response                                                                                                    | Implemented (Y/N) |
@@ -681,6 +693,8 @@ The tests contained in this specification will assume that two valid token were 
 ```
 
 ### **Pause Key:**
+
+HIP: [540]
 
 - The desired new key which can pause and unpause a token.
 
@@ -731,6 +745,8 @@ The tests contained in this specification will assume that two valid token were 
 
 ### **Metadata:**
 
+HIP: [646, 765]
+
 - The desired new metadata of the created token.
 
 | Test no | Name                                        | Input                                                                                                                    | Expected response                                                                | Implemented (Y/N) |
@@ -766,6 +782,8 @@ The tests contained in this specification will assume that two valid token were 
 ```
 
 ### **Metadata Key:**
+
+HIP: [540, 657]
 
 - The desired new key which can update the metadata of a token.
 

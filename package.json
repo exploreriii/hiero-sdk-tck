@@ -28,6 +28,7 @@
     "lint": "eslint .",
     "hip-report": "ts-node hipReport.ts",
     "validate-hip-proposal": "node scripts/validateHipProposal.mjs",
+    "apply-hip-proposals": "node scripts/applyHipProposals.mjs",
     "test:serial": "mocha --require ts-node/register --require tsconfig-paths/register --require src/preflight.ts --recursive 'src/tests/**/*.ts' --timeout 90000 --slow 30000 --reporter mochawesome --exit"
   },
   "devDependencies": {

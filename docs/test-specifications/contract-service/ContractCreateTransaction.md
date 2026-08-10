@@ -268,7 +268,7 @@ A successful contract creation transaction (i.e., the transaction reached consen
 
 ---
 
-### **Max Automatic Associations**
+### **Max Automatic Token Associations**
 
 HIP: [904]
 

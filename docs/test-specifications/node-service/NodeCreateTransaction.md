@@ -1,5 +1,6 @@
 ---
 title: Node Create Transaction
+hip: [869]
 parent: Node Service
 nav_order: 1
 ---
@@ -140,6 +141,8 @@ The tests contained in this specification will assume that valid accounts were a
 
 ### **GrpcWebProxyEndpoint:**
 
+HIP: [1046]
+
 | Test no | Name                                                      | Input                                                                                                                                                                                                                                                                                                                    | Expected response                                                           | Implemented (Y/N) |
 | ------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- | ----------------- |
 | 1       | Fails with no domain name gRPC web proxy endpoint         | accountId=<CREATED_ACCOUNT_ID>, gossipEndpoints=[{ipAddressV4=<VALID_HEX_IP_ADDRESS>, port=50211}], gossipCaCertificate=<VALID_GOSSIP_CERTIFICATE>, grpcWebProxyEndpoint={ipAddressV4=<VALID_HEX_IP_ADDRESS>, port=50213}, adminKey=<CREATED_ADMIN_KEY>, commonTransactionParams.signers=[<CREATED_ACCOUNT_PRIVATE_KEY>] | Node creation fails with `INVALID_SERVICE_ENDPOINT` status from the network | Y                 |
@@ -163,6 +166,8 @@ The tests contained in this specification will assume that valid accounts were a
 | 11      | Fails with valid public key as admin key and signs with incorrect private key          | accountId=<CREATED_ACCOUNT_ID>, gossipEndpoints=[{ipAddressV4=<VALID_HEX_IP_ADDRESS>, port=50211}], gossipCaCertificate=<VALID_GOSSIP_CERTIFICATE>, adminKey=<VALID_PUBLIC_KEY>, commonTransactionParams.signers=[<INCORRECT_PRIVATE_KEY>]                                      | The node creation fails with an INVALID_SIGNATURE response code. | Y                 |
 
 ### **DeclineReward:**
+
+HIP: [1064]
 
 | Test no | Name                                              | Input                                                                                                                                                                                                                                                                  | Expected response                                    | Implemented (Y/N) |
 | ------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------- |

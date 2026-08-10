@@ -85,11 +85,11 @@ Do not list the superseded numbers. The `replaces` and `superseded-by` relations
 
 ## Backfilling attributions
 
-Most specifications predate this convention, so their declarations have to be added retrospectively. That work is deliberately split: a proposal is generated with citations, a human adjudicates it, and the result is applied mechanically.
+Most specifications predate this convention, so their declarations have to be added retrospectively. The work is deliberately split into three steps, so that the judgement happens in one place and the editing in another: **a draft is generated, a human verifies and changes it, and the result is mapped into the specifications mechanically.** Batches live in [`hip-attribution/`](../../hip-attribution/README.md) for the duration of a campaign and are deleted once applied.
 
-**1. Generate proposals.** The `hip-attribution` skill in `.claude/skills/` reads one HIP and proposes which requests it created and which properties it changed, citing a verbatim quote for each claim. `npm run validate-hip-proposal` then checks that every quote really appears in the HIP and that every section names a real heading, so fabricated mappings and invented headings never reach a reviewer.
+**1. Generate a draft.** The `hip-attribution` skill in `.claude/skills/` reads one HIP and proposes which requests it created and which properties it changed, citing a verbatim quote for each claim. `npm run validate-hip-proposal` then checks that every quote really appears in the HIP and that every section names a real heading, so fabricated mappings and invented headings never reach a reviewer.
 
-**2. Adjudicate.** Validation proves a proposal is *self-consistent*, not *correct* — the remaining question is whether the quote actually supports the claim, which takes a minute or two per HIP with the citation in hand. Accept, reject, or lower the confidence.
+**2. Verify and change.** Validation proves a proposal is *self-consistent*, not *correct* — the remaining question is whether the quote actually supports the claim, which takes a minute or two per HIP with the citation in hand. The batch file is the thing to edit: correct a HIP number, fix a section, delete a claim that does not hold, lower a confidence. One claim per entry, so acting on one does not disturb the rest. Re-run the validator afterwards.
 
 Send these to the SDK leads named in this document's process rather than deciding alone:
 
@@ -97,7 +97,23 @@ Send these to the SDK leads named in this document's process rather than decidin
 - a HIP whose change has no property section to mark — new response codes, fee and behavioural changes have nowhere natural to go
 - a request that appears to have no specification at all, which is a coverage gap rather than an attribution question
 
-**3. Apply.** One pull request per service directory, editing only the frontmatter and section markers the adjudication agreed. This step involves no research: if a change is not in the agreed set, it does not belong in the pull request.
+**3. Map into the specifications.** `npm run apply-hip-proposals` transcribes the reviewed batch into frontmatter and section markers — `--dry-run` first, and `--confidence high` while lower-confidence claims are still being settled. It decides nothing, so a claim that reaches a specification is one the batch says, and re-running is safe: applying the same batch twice changes nothing.
+
+Prefer one pull request per service directory, and delete the batch file in the pull request that applies it.
+
+### Reviewing a generated proposal
+
+A proposal is only reviewable if a maintainer who was not there when it was generated can check it, and change it, without redoing the work.
+
+**Review the applied diff, not the proposal file.** The declaration in the specification *is* the mapping, so the pull request diff shows exactly what will land — and a reviewer can correct a wrong HIP number or a misplaced marker with a suggested change on the line itself, using the same mechanism as any other review. Intermediate proposal files are an artefact of generating the claims, not the thing to review; they are worth attaching to the pull request so anyone can re-run `npm run validate-hip-proposal` and reproduce the checks, but they should not be merged. Two copies of a mapping can disagree.
+
+**Put the evidence in the pull request description**, one row per claim: HIP, specification, property, confidence, and the verbatim quote that justifies it. Reading a quote against a claim takes moments; finding the quote takes twenty minutes. The quote is already known to exist because the validator checked it, so the only question left is whether it supports the claim.
+
+**Record provenance**: that the claims were machine-generated, which tool produced them, and the commit of the HIP repository they came from. HIPs are edited after publication, so a quote verified today may not match later.
+
+Keep confidence visible per claim. Attention should go first to anything below high confidence, then to claims attributing many properties to one HIP, since those compound if wrong.
+
+Whatever a reviewer changes, `npm run hip-report` still enforces the form, so a hand-edited declaration cannot end up malformed.
 
 **4. Record the negatives.** Set `hip: []` on every specification that was checked and found to have no HIP. Skipping this is what leaves the report unable to distinguish a gap from an unfinished sweep.
 

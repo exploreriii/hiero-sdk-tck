@@ -1,5 +1,6 @@
 ---
 title: Token Fee Schedule Update Transaction
+hip: [18]
 parent: Token Service
 nav_order: 9
 ---

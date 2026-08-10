@@ -1,5 +1,6 @@
 ---
 title: Node Update Transaction
+hip: [869]
 parent: Node Service
 nav_order: 2
 ---
@@ -162,6 +163,8 @@ The tests contained in this specification will assume that valid accounts were a
 
 ### **GrpcWebProxyEndpoint:**
 
+HIP: [1046]
+
 - Tests the gRPC web proxy endpoint parameter
 
 | Test no | Name                                                    | Input                                                                                                                                                                                           | Expected response                                      | Implemented (Y/N) |
@@ -185,6 +188,8 @@ The tests contained in this specification will assume that valid accounts were a
 | 9       | Fails with invalid admin key format                                                   | nodeId=<EXISTING_NODE_ID>, adminKey="invalid_key", commonTransactionParams.signers=[<CREATED_ACCOUNT_PRIVATE_KEY>]                                     | INTERNAL_ERROR                                                 | Y                 |
 
 ### **DeclineReward:**
+
+HIP: [1064]
 
 | Test no | Name                                             | Input                                                                                                                                         | Expected response         | Implemented (Y/N) |
 |---------|--------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|---------------------------|-------------------|

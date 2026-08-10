@@ -845,6 +845,8 @@ https://docs.hedera.com/hedera/sdks-and-apis/rest-api
 
 ### **Fee Schedule Key:**
 
+HIP: [18]
+
 - The key which can change the token's custom fee schedule.
 
 | Test no | Name                                                                                                                    | Input                                                                                                                             | Expected response                                                                                                      | Implemented (Y/N) |
@@ -888,6 +890,8 @@ https://docs.hedera.com/hedera/sdks-and-apis/rest-api
 ```
 
 ### **Custom Fees:**
+
+HIP: [18]
 
 - The fees which should be assessed when this token is transferred.
 
@@ -1043,6 +1047,8 @@ https://docs.hedera.com/hedera/sdks-and-apis/rest-api
 
 ### **Metadata:**
 
+HIP: [646, 765]
+
 - The metadata of the created token.
 
 | Test no | Name                                | Input                                                                                          | Expected response                                                      | Implemented (Y/N) |
@@ -1080,6 +1086,8 @@ https://docs.hedera.com/hedera/sdks-and-apis/rest-api
 ```
 
 ### **Metadata Key:**
+
+HIP: [657]
 
 - The key which can update the metadata of a token.
 

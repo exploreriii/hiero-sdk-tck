@@ -1,5 +1,6 @@
 ---
 title: Account Allowance Delete Transaction
+hip: [336]
 parent: Crypto Service
 nav_order: 2
 ---
