@@ -1,15 +1,12 @@
+/* eslint-disable no-console */
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { parseMarkdownWithTables } from "./src/utils/helpers/markdown";
 
 interface SpecReport {
   specPath: string;
   title: string;
   hips: string[];
-  implementedCount: number;
-  notImplementedCount: number;
-  completionState: "complete" | "incomplete" | "empty";
 }
 
 interface HipReport {
@@ -17,9 +14,6 @@ interface HipReport {
   specs: Array<{
     specPath: string;
     title: string;
-    implementedCount: number;
-    notImplementedCount: number;
-    completionState: SpecReport["completionState"];
   }>;
 }
 
@@ -55,39 +49,29 @@ function normalizeHips(value: unknown): string[] {
     return [value.trim()];
   }
   if (Array.isArray(value)) {
-    return value.filter((item): item is string => typeof item === "string").map((item) => item.trim());
+    return value
+      .filter((item): item is string => typeof item === "string")
+      .map((item) => item.trim());
   }
   return [];
 }
 
-function deriveCompletionState(
-  implementedCount: number,
-  notImplementedCount: number,
-): SpecReport["completionState"] {
-  const total = implementedCount + notImplementedCount;
-  if (total === 0) {
-    return "empty";
-  }
-  return notImplementedCount === 0 ? "complete" : "incomplete";
-}
-
-async function buildReport(): Promise<HipReportOutput> {
+function buildReport(): HipReportOutput {
   const files = collectSpecFiles(specsRoot);
   const specs: SpecReport[] = [];
 
   for (const fullPath of files) {
     const content = fs.readFileSync(fullPath, "utf8");
     const parsed = matter(content);
-    const title = typeof parsed.data.title === "string" ? parsed.data.title : path.basename(fullPath);
+    const title =
+      typeof parsed.data.title === "string"
+        ? parsed.data.title
+        : path.basename(fullPath);
     const hips = normalizeHips(parsed.data.hip);
-    const { implementedCount, notImplementedCount } = await parseMarkdownWithTables(content);
     specs.push({
       specPath: path.relative(root, fullPath).replace(/\\/g, "/"),
       title,
       hips,
-      implementedCount,
-      notImplementedCount,
-      completionState: deriveCompletionState(implementedCount, notImplementedCount),
     });
   }
 
@@ -100,14 +84,13 @@ async function buildReport(): Promise<HipReportOutput> {
       hipMap.get(hip)!.push({
         specPath: spec.specPath,
         title: spec.title,
-        implementedCount: spec.implementedCount,
-        notImplementedCount: spec.notImplementedCount,
-        completionState: spec.completionState,
       });
     }
   }
 
-  const hips: HipReport[] = Array.from(hipMap.entries()).map(([hip, specs]) => ({ hip, specs }));
+  const hips: HipReport[] = Array.from(hipMap.entries()).map(
+    ([hip, specs]) => ({ hip, specs }),
+  );
   hips.sort((a, b) => a.hip.localeCompare(b.hip, undefined, { numeric: true }));
 
   return {
@@ -117,19 +100,17 @@ async function buildReport(): Promise<HipReportOutput> {
   };
 }
 
-async function main(): Promise<void> {
-  const report = await buildReport();
+function main(): void {
+  const report = buildReport();
   fs.writeFileSync(outputFile, JSON.stringify(report, null, 2), "utf8");
   console.log(`✅ Wrote HIP report to ${outputFile}`);
   console.log(`📄 Specs scanned: ${report.specs.length}`);
   console.log(`💡 HIPs found: ${report.hips.length}`);
-  const totalImplemented = report.specs.reduce((sum, spec) => sum + spec.implementedCount, 0);
-  const totalNotImplemented = report.specs.reduce((sum, spec) => sum + spec.notImplementedCount, 0);
-  console.log(`✅ Implemented: ${totalImplemented}`);
-  console.log(`❌ Not implemented: ${totalNotImplemented}`);
 }
 
-main().catch((error) => {
+try {
+  main();
+} catch (error) {
   console.error(error);
   process.exit(1);
-});
+}
