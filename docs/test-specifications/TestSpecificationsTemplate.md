@@ -1,6 +1,6 @@
 ---
 title: Test Specifications Template
-# hip: [HIP-904] # optional: the HIP(s) this spec covers. Always a list. Omit if none apply.
+# hip: [904] # optional: the HIP(s) this spec covers, as bare numbers. Always a list. Omit if none apply.
 nav_exclude: true
 ---
 # RequestName - Test specification

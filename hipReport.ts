@@ -6,11 +6,11 @@ import matter from "gray-matter";
 interface SpecEntry {
   specPath: string;
   title: string;
-  hips: string[];
+  hips: number[];
 }
 
 interface HipEntry {
-  hip: string;
+  hip: number;
   specs: Array<{
     specPath: string;
     title: string;
@@ -35,19 +35,21 @@ const root = __dirname;
 const specsRoot = path.join(root, "docs", "test-specifications");
 const outputFile = path.join(root, "hip-report.json");
 
-// The only accepted value form. Enforced rather than normalised: the frontmatter
-// is read directly by downstream consumers (the analytics dashboard parses these
-// files over the GitHub API), so tolerating variants here would push the same
-// normalisation into every consumer. One form in the source keeps `HIP-\d+` the
-// whole contract.
-const CANONICAL_HIP = /^HIP-\d+$/;
+// A HIP is identified by a bare positive integer, matching the `hip:` field in
+// the frontmatter of the HIP documents themselves
+// (hiero-ledger/hiero-improvement-proposals). Keeping the same form here means a
+// consumer joins on the number directly, with no prefix to strip.
+//
+// Enforced rather than normalised: the frontmatter is read directly by downstream
+// consumers (the analytics dashboard parses these files over the GitHub API), so
+// tolerating variants would push the same normalisation into every consumer.
 
-// Recognised near-misses, used only to suggest the canonical form in the error
-// message. Widening this does not widen what the script accepts.
+// Recognised near-misses, used only to name the integer in the error message.
+// Widening this does not widen what the script accepts.
 const NEAR_MISS_HIP = /^(?:hip[-\s]?)?(\d+)$/i;
 
-// The template placeholder, in any casing or length of X. Also only for a better
-// message — it fails `CANONICAL_HIP` regardless.
+// The template placeholder, in any casing or length of X. Only for a better
+// message — it is not an integer, so it is rejected regardless.
 const PLACEHOLDER_HIP = /^hip[-\s]?x+$/i;
 
 function relativeToRoot(fullPath: string): string {
@@ -71,40 +73,39 @@ function collectSpecFiles(dir: string): string[] {
   return files;
 }
 
-export function compareHips(a: string, b: string): number {
-  return a.localeCompare(b, undefined, { numeric: true });
-}
-
 /**
- * Resolve one `hip:` entry to its canonical `HIP-<number>` form.
+ * Validate one `hip:` entry as a bare positive integer.
  *
- * YAML types matter here: `hip: 904` parses to a number, not a string, so
- * numeric entries must be accepted rather than filtered out.
+ * Quoted and prefixed forms (`"904"`, `HIP-904`) are rejected rather than
+ * coerced, so that every spec file carries the same form as the HIP documents.
  */
 export function canonicalizeHip(
   raw: unknown,
   specPath: string,
   problems: Problem[],
-): string | null {
-  if (typeof raw !== "string" && typeof raw !== "number") {
+): number | null {
+  if (typeof raw === "number") {
+    if (!Number.isInteger(raw) || raw <= 0) {
+      problems.push({
+        specPath,
+        level: "error",
+        message: `\`hip: ${raw}\` is not a valid HIP number. Expected a positive integer, e.g. \`904\`.`,
+      });
+      return null;
+    }
+    return raw;
+  }
+
+  if (typeof raw !== "string") {
     problems.push({
       specPath,
       level: "error",
-      message: `\`hip:\` entry ${JSON.stringify(raw)} is neither a string nor a number.`,
+      message: `\`hip:\` entry ${JSON.stringify(raw)} is not a number. Expected a positive integer, e.g. \`904\`.`,
     });
     return null;
   }
 
-  const text = String(raw).trim();
-
-  if (text === "") {
-    problems.push({
-      specPath,
-      level: "error",
-      message: "`hip:` entry is empty. Remove the field if no HIP applies.",
-    });
-    return null;
-  }
+  const text = raw.trim();
 
   if (PLACEHOLDER_HIP.test(text)) {
     problems.push({
@@ -117,23 +118,21 @@ export function canonicalizeHip(
     return null;
   }
 
-  if (CANONICAL_HIP.test(text)) {
-    return text;
-  }
-
+  // Quoted, so a numeric string is visibly distinct from the integer it should be.
+  const quoted = JSON.stringify(text);
   const nearMiss = NEAR_MISS_HIP.exec(text);
   problems.push({
     specPath,
     level: "error",
     message: nearMiss
-      ? `\`hip: ${text}\` is not canonical. Write \`HIP-${nearMiss[1]}\`.`
-      : `\`hip: ${text}\` is not a recognised HIP reference. Expected \`HIP-904\`.`,
+      ? `\`hip: ${quoted}\` must be a bare number. Write \`${nearMiss[1]}\`.`
+      : `\`hip: ${quoted}\` is not a HIP number. Expected a positive integer, e.g. \`904\`.`,
   });
   return null;
 }
 
 /**
- * Resolve a spec's `hip:` frontmatter to canonical HIP references.
+ * Resolve a spec's `hip:` frontmatter to HIP numbers.
  *
  * An absent field is valid and silent — most specs have no associated HIP.
  *
@@ -144,7 +143,7 @@ export function parseHips(
   value: unknown,
   specPath: string,
   problems: Problem[],
-): string[] {
+): number[] {
   if (value === undefined || value === null) {
     return [];
   }
@@ -154,18 +153,18 @@ export function parseHips(
     problems.push({
       specPath,
       level: "error",
-      message: suggestion
-        ? `\`hip:\` must be a list. Write \`hip: [${suggestion}]\`.`
-        : "`hip:` must be a list, e.g. `hip: [HIP-904]`.",
+      message:
+        suggestion === null
+          ? "`hip:` must be a list of HIP numbers, e.g. `hip: [904]`."
+          : `\`hip:\` must be a list. Write \`hip: [${suggestion}]\`.`,
     });
     return [];
   }
 
-  const entries = value;
-  const seen = new Set<string>();
-  const hips: string[] = [];
+  const seen = new Set<number>();
+  const hips: number[] = [];
 
-  for (const entry of entries) {
+  for (const entry of value) {
     const hip = canonicalizeHip(entry, specPath, problems);
     if (hip === null) {
       continue;
@@ -182,7 +181,7 @@ export function parseHips(
     hips.push(hip);
   }
 
-  return hips.sort(compareHips);
+  return hips.sort((a, b) => a - b);
 }
 
 function buildReport(problems: Problem[]): HipReportOutput {
@@ -203,7 +202,7 @@ function buildReport(problems: Problem[]): HipReportOutput {
     });
   }
 
-  const hipMap = new Map<string, HipEntry["specs"]>();
+  const hipMap = new Map<number, HipEntry["specs"]>();
   for (const spec of specs) {
     for (const hip of spec.hips) {
       if (!hipMap.has(hip)) {
@@ -219,7 +218,7 @@ function buildReport(problems: Problem[]): HipReportOutput {
   const hips: HipEntry[] = Array.from(hipMap.entries()).map(
     ([hip, entries]) => ({ hip, specs: entries }),
   );
-  hips.sort((a, b) => compareHips(a.hip, b.hip));
+  hips.sort((a, b) => a.hip - b.hip);
 
   return {
     generatedAt: new Date().toISOString(),
