@@ -1,0 +1,37 @@
+{
+  "hip": 336,
+  "confidence": "high",
+  "creates": [
+    {
+      "spec": "docs/test-specifications/crypto-service/AccountAllowanceApproveTransaction.md",
+      "quote": "Describes the addition of Services APIs to approve and exercise allowances to a third party account"
+    },
+    {
+      "spec": "docs/test-specifications/crypto-service/AccountAllowanceDeleteTransaction.md",
+      "quote": "A new Hedera API will be added under the Crypto Service called `CryptoDeleteAllowance`"
+    }
+  ],
+  "modifies": [
+    {
+      "spec": "docs/test-specifications/crypto-service/TransferTransaction.md",
+      "section": "AddApprovedHbarTransfer",
+      "quote": "a new boolean flag `is_approval` is added to the `AccountAmount` and `NftTransfer` messages"
+    },
+    {
+      "spec": "docs/test-specifications/crypto-service/TransferTransaction.md",
+      "section": "AddApprovedTokenTransfer",
+      "quote": "a new boolean flag `is_approval` is added to the `AccountAmount` and `NftTransfer` messages"
+    },
+    {
+      "spec": "docs/test-specifications/crypto-service/TransferTransaction.md",
+      "section": "AddApprovedNftTransfer",
+      "quote": "a new boolean flag `is_approval` is added to the `AccountAmount` and `NftTransfer` messages"
+    },
+    {
+      "spec": "docs/test-specifications/crypto-service/TransferTransaction.md",
+      "section": "AddApprovedTokenTransferWithDecimals",
+      "quote": "a new boolean flag `is_approval` is added to the `AccountAmount` and `NftTransfer` messages"
+    }
+  ],
+  "notes": "CryptoTransfer itself predates this HIP; only the approved-transfer variants come from it. TransferTransaction.md has 279 tests, so a whole-spec tag would be severe over-attribution."
+}

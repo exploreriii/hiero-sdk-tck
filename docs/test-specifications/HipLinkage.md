@@ -83,6 +83,28 @@ Do not list the superseded numbers. The `replaces` and `superseded-by` relations
 
 **Not a percentage.** Do not compute one from this data. Attribution is per specification or per property, so the number of tests behind a tag varies by orders of magnitude — a whole-specification tag can cover a hundred tests while a property marker covers three.
 
+## Backfilling attributions
+
+Most specifications predate this convention, so their declarations have to be added retrospectively. That work is deliberately split: a proposal is generated with citations, a human adjudicates it, and the result is applied mechanically.
+
+**1. Generate proposals.** The `hip-attribution` skill in `.claude/skills/` reads one HIP and proposes which requests it created and which properties it changed, citing a verbatim quote for each claim. `npm run validate-hip-proposal` then checks that every quote really appears in the HIP and that every section names a real heading, so fabricated mappings and invented headings never reach a reviewer.
+
+**2. Adjudicate.** Validation proves a proposal is *self-consistent*, not *correct* — the remaining question is whether the quote actually supports the claim, which takes a minute or two per HIP with the citation in hand. Accept, reject, or lower the confidence.
+
+Send these to the SDK leads named in this document's process rather than deciding alone:
+
+- anything the proposal marked `low` or `medium` confidence
+- a HIP whose change has no property section to mark — new response codes, fee and behavioural changes have nowhere natural to go
+- a request that appears to have no specification at all, which is a coverage gap rather than an attribution question
+
+**3. Apply.** One pull request per service directory, editing only the frontmatter and section markers the adjudication agreed. This step involves no research: if a change is not in the agreed set, it does not belong in the pull request.
+
+**4. Record the negatives.** Set `hip: []` on every specification that was checked and found to have no HIP. Skipping this is what leaves the report unable to distinguish a gap from an unfinished sweep.
+
+**5. Verify.** `npm run hip-report` reports the attributed and unadjudicated counts, and CI fails on a malformed declaration.
+
+Reviewers of a step 3 pull request should check it against the agreed adjudication, and not reopen the attribution question — that is what step 2 was for.
+
 ## Known limits
 
 **Some HIP changes have no property section.** New response codes, fee changes and behavioural changes have nowhere natural to put a marker, so those HIPs may read as uncovered even where tests exercise them.

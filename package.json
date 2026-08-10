@@ -27,6 +27,7 @@
     "format": "prettier --write .",
     "lint": "eslint .",
     "hip-report": "ts-node hipReport.ts",
+    "validate-hip-proposal": "node scripts/validateHipProposal.mjs",
     "test:serial": "mocha --require ts-node/register --require tsconfig-paths/register --require src/preflight.ts --recursive 'src/tests/**/*.ts' --timeout 90000 --slow 30000 --reporter mochawesome --exit"
   },
   "devDependencies": {
