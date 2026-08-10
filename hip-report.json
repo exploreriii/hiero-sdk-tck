@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T21:36:42.737Z",
+  "generatedAt": "2026-08-10T21:44:19.152Z",
   "specs": [
     {
       "specPath": "docs/test-specifications/DevelopmentProcess.md",
@@ -9,9 +9,7 @@
     {
       "specPath": "docs/test-specifications/TestSpecificationsTemplate.md",
       "title": "Test Specifications Template",
-      "hips": [
-        "HIP-XXXX"
-      ]
+      "hips": []
     },
     {
       "specPath": "docs/test-specifications/common/Allowances.md",
@@ -409,15 +407,6 @@
         {
           "specPath": "docs/test-specifications/contract-service/ContractUpdateTransaction.md",
           "title": "Contract Update Transaction"
-        }
-      ]
-    },
-    {
-      "hip": "HIP-XXXX",
-      "specs": [
-        {
-          "specPath": "docs/test-specifications/TestSpecificationsTemplate.md",
-          "title": "Test Specifications Template"
         }
       ]
     }

@@ -32,7 +32,7 @@ The items that should be included in a request's test documentation can be seen 
 
 - Description: A description of the test specification. This, for the most part, should be copy-paste between test files with slight changes for names, links, etc.
 - Design: A brief rundown of what is being tested, how it's being tested, and how the test results can be verified.
-- HIP linkage: Add a `hip:` frontmatter field to the spec to link the test specification to the associated HIP. Accepted values are a single HIP string or a YAML list of HIP strings. If the request has no associated HIP, omit the field.
+- HIP linkage: Add a `hip:` frontmatter field to link the test specification to the HIP(s) it covers. The value is always a YAML list of `HIP-<number>` strings, even for a single HIP — for example `hip: [HIP-904]` or `hip: [HIP-904, HIP-1261]`. Omit the field entirely if no HIP applies. The form is enforced by `npm run hip-report`, which fails on any other spelling; it is read directly by downstream consumers, so one canonical form keeps them from each reimplementing their own parsing. Note that linkage is per specification file, so tagging a spec attributes all of its tests to that HIP.
 - Request properties: A link to the documentation for the request.
 - Request protobuf: A link to the protobuf file located in the [hedera-protobufs](https://github.com/hashgraph/hedera-protobufs) repository for the request type being tested.
 - Response codes: A link to the protobuf file that contains the response codes for gRPC requests sent to a network.
